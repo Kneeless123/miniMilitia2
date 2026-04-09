@@ -1,0 +1,61 @@
+from player import *
+from server import *
+from client import *
+import os
+class Game():
+
+    def launch(self):
+        p = Player(10, 20, 1, 0.25, 0.1)
+        players = [[900,900], [1000,660], [2000,700], [3400, 500]]
+
+        host = socket.gethostbyname(socket.gethostname())
+        port = 5050
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.bind((host, port))
+        sock.listen(1)
+        print("ADDRESS: ", host, " , ", port)
+        newConnectionsThread = threading.Thread(target = newConnections, args = (sock,))
+        newConnectionsThread.start()
+
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            sock.connect((input("Enter server IP: "),6000))
+        except:
+            print("Connection failed. Cannot find server. Make sure host and port are the same.")
+            sys.exit(0)
+
+
+        p.screen.fill((50,100,200))
+        running = True
+
+        threading.Thread(target=p.anim)
+        f = 0
+        while running:
+            f += 1
+            f = min(216000, f)
+            GameObject.clock.tick(GameObject.FPS)
+            for e in pygame.event.get():
+                if e.type == pygame.QUIT:
+                    running = False
+            if pygame.mouse.get_pressed()[0] and f%4==0:
+                x, y = pygame.mouse.get_pos()
+                x = x - GameObject.SCREEN_WIDTH/2
+                y = GameObject.SCREEN_HEIGHT/2 - y
+                hyp = math.sqrt(x**2 + y**2)
+                if hyp != 0:
+                    p.bullets.append(Bullet(GameObject.SCREEN_WIDTH/2 , GameObject.SCREEN_HEIGHT/2, x/hyp, y/hyp))
+            
+            p.camera(players)
+            for b in p.bullets:
+                b.draw(p.screen)
+            pygame.display.flip()
+            # os.system("cls")
+            # print(p.bullets)
+            # host.sndmsg = f"{p.x} {p.y}"
+            # host.send_msg()
+            # print(host.getmsg)
+
+        GameObject.end()
+
+g = Game()
+g.launch()
