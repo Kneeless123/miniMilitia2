@@ -11,7 +11,7 @@ class Map(GameObject):
         return math.floor((max(0, 700*math.sin(x/4000 - 0.1) + 21*math.sin(x/49) + 57*math.sin(x/107) + 75*math.sin(x/245) + 33*math.sin(x/670)) + 10*math.sin(x/50) + 10)/self.step)*self.step + 50
 
     def drawMap(self, x, y, players):
-        for i in range(int(x + self.SCREEN_WIDTH/2 + 20), int(x+self.SCREEN_WIDTH*3/2 - 20), int(self.step)):
+        for i in range(int(x + self.SCREEN_WIDTH/2), int(x+self.SCREEN_WIDTH*3/2), int(self.step)):
             h = self.yval(i) - y
             pygame.draw.rect(self.screen, (10,100,30), (i - x - self.SCREEN_WIDTH/2, self.SCREEN_HEIGHT - h , self.step, h))
         for p in players:
