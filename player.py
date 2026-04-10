@@ -51,9 +51,9 @@ class Player(Map):
                     self.screen.blit(self.animation["idle"][1], (self.SCREEN_WIDTH/2 - 60, self.SCREEN_HEIGHT/2 - 60))
             else:
                 if self.right:
-                    self.screen.blit(self.animation["right"][int(self.f%10)], (self.SCREEN_WIDTH/2 - 60, self.SCREEN_HEIGHT/2 - 60))
+                    self.screen.blit(self.animation["right"][int(self.f/2%10)], (self.SCREEN_WIDTH/2 - 60, self.SCREEN_HEIGHT/2 - 60))
                 elif not self.right:
-                    self.screen.blit(self.animation["left"][int(self.f%10)], (self.SCREEN_WIDTH/2 - 60, self.SCREEN_HEIGHT/2 - 60))
+                    self.screen.blit(self.animation["left"][int(self.f/2%10)], (self.SCREEN_WIDTH/2 - 60, self.SCREEN_HEIGHT/2 - 60))
 
     def update(self, keys):
         if keys[pygame.K_s] and self.boost > 0:
@@ -125,7 +125,7 @@ class Player(Map):
         pygame.display.flip()
 
 class Bullet:
-    vel = 33
+    vel = 10
 
     def __init__(self, fx, fy, xvl, yvl):
         self.fx = fx
@@ -133,9 +133,8 @@ class Bullet:
         self.xvelocity = xvl * self.vel
         self.yvelocity = yvl * self.vel
         self.angle = math.degrees(math.atan(self.fy/self.fx))
-        self.speed = 2
 
     def draw(self, screen):
-        self.fx += self.xvelocity * self.speed
-        self.fy += self.yvelocity * self.speed
-        pygame.draw.rect(screen, (200, 0, 0), (self.fx, GameObject.SCREEN_HEIGHT - self.fy, 5, 5))
+        self.fx += self.xvelocity
+        self.fy += self.yvelocity
+        pygame.draw.rect(screen, (200, 0, 0), (self.fx, GameObject.SCREEN_HEIGHT - self.fy, 8, 8))

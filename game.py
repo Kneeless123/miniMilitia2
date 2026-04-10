@@ -5,7 +5,7 @@ import os
 class Game():
 
     def launch(self):
-        p = Player(10, 20, 2, 0.2, 0.1)
+        p = Player(10, 20, 2, 0.5, 0.5)
         players = [[900,900], [1000,660], [2000,700], [3400, 500]]
 
         # host = socket.gethostbyname(socket.gethostname())
@@ -23,8 +23,7 @@ class Game():
         # except:
         #     print("Connection failed. Cannot find server. Make sure host and port are the same.")
         #     sys.exit(0)
-
-
+        
         p.screen.fill((50,100,200))
         running = True
 
@@ -41,6 +40,10 @@ class Game():
                 x = x - GameObject.SCREEN_WIDTH/2 + p.width/2
                 y = GameObject.SCREEN_HEIGHT/2 - y - p.height/2
                 hyp = math.sqrt(x**2 + y**2)
+                if x<0:
+                    p.right = False
+                else:
+                    p.right = True
                 if hyp != 0:
                     p.bullets.append(Bullet(GameObject.SCREEN_WIDTH/2 , GameObject.SCREEN_HEIGHT/2, x/hyp, y/hyp))
             
