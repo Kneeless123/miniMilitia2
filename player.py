@@ -18,6 +18,9 @@ class Player(Map):
         self.right = True
         self.idle = False
         self.falling = False
+        self.ammo = 20
+        self.bulletDelay = 0
+        self.reloading = False
         self.f = 0
         self.bullets = []
         self.animation = {
@@ -59,7 +62,7 @@ class Player(Map):
         if keys[pygame.K_s] and self.boost > 0:
             self.yvel += self.a
             self.yvel = min(self.MaxVel, self.yvel)
-            self.boost -= 0.25
+            self.boost -= 0.5
             self.boost = max(0, self.boost)
             self.bDelay = 0
             self.falling = False
@@ -100,6 +103,12 @@ class Player(Map):
         self.x += self.xvel
         self.y += self.yvel
         self.bDelay += 1
+        if self.reloading:
+            self.bulletDelay +=1
+            if self.bulletDelay > 60:
+                self.reloading = False
+                self.ammo = 20
+                self.bulletDelay = 0
 
         if self.x < self.width:
             self.x = self.width
@@ -116,11 +125,21 @@ class Player(Map):
         self.update(pygame.key.get_pressed())
         self.drawMap(self.x - self.SCREEN_WIDTH - self.width/2, self.y - self.SCREEN_HEIGHT/2 + 15, players)
 
-        pygame.draw.rect(self.screen, (150, 150 , 150), (20, 20, 120, 50), border_radius=10)
-        pygame.draw.rect(self.screen, (20, 20, 20), (20, 20, 120, 50), 2, 10)
-        pygame.draw.rect(self.screen,(200-self.hp*2, self.hp*1.5, 15) , (30, 30, self.hp, 10), border_radius=2)
-        pygame.draw.rect(self.screen, (10, 70, 200), (30, 50, self.boost, 10), border_radius=2)
+        pygame.draw.rect(self.screen, (100, 100 , 100), (20, 20, 120, 70), border_radius=10)
+        pygame.draw.rect(self.screen, (20, 20, 20), (20, 20, 120, 70), 2, 10)
 
+        pygame.draw.rect(self.screen,(200, 200, 200) , (28, 28, 104, 14), border_radius=2)
+        pygame.draw.rect(self.screen,(200-self.hp*2, self.hp*1.5, 15) , (30, 30, self.hp, 10))
+        pygame.draw.rect(self.screen,(0, 0, 0) , (28, 28, 104, 14), 2, 2)
+        pygame.draw.rect(self.screen,(200, 200, 200) , (28, 48, 104, 14), border_radius=2)
+        pygame.draw.rect(self.screen, (10, 70, 200), (30, 50, self.boost, 10))
+        pygame.draw.rect(self.screen,(0, 0, 0) , (28, 48, 104, 14), 2, 2)
+
+        for b in range(0, self.ammo):
+            if b > self.ammo:
+                pygame.draw.rect(self.screen, (200, 200, 200), (30 + b*100/20, 70, 100/40, 10))
+            else:
+                pygame.draw.rect(self.screen, (200, 200, 20), (30 + b*100/20, 70, 100/40, 10))
 
         pygame.display.flip()
 
