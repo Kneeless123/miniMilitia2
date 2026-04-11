@@ -17,4 +17,4 @@ Completely Optional:
 
 2. HUD: The health and boost bar is already there. You can add more details like player name, kills, deaths, etc.
 
-3. threaded Weather animation and background.
+3. threaded Weather animation and background like rain, clouds, wind etc that runs separetly from game loop and are attribute/method of map class
