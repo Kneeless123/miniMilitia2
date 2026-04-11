@@ -6,7 +6,7 @@ To-Do List:
 
 2. collision and physics: a function that checks for collision between two objects and optionally fixes them. currently, the game strongly needs a physics engine. without them, flying plateforms are impossible
 
-3. The multiplayer is dropped due to it being too hard to implement. instead we will add simple enemy waves and bot algorithm.
+3. Enemy waves and bot AI: Implement wave spawning system and pathfinding for enemies instead of multiplayer.
 
 4. A function for displaying an enemy or enemies if it takes a list.
 
