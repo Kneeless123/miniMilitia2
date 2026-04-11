@@ -12,11 +12,11 @@ To-Do List:
 
 5. A function for displaying an enemy or enemies if it takes a list.
 
-6. reorganizing code: no one likes it but there is no hope of adding new feature without cleaning current mess. worst of them is that i inherited map in player class...
+6. reorganizing code: no one likes it but there is no hope of adding new feature without cleaning current mess. make seperate class of everything.
 
 Completely Optional:
-5. Other small mechanics: Like jump, gun types, adding sounds, etc.
+7. Other small mechanics: Like jump, gun types, adding sounds, etc.
 
-6. HUD: The health bar is already there. You can add more details like player name, kills, deaths, etc.
+8. HUD: The health and boost bar is already there. You can add more details like player name, kills, deaths, etc.
 
-7. threaded Weather animation and background.
+9. threaded Weather animation and background.
