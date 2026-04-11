@@ -8,15 +8,13 @@ To-Do List:
 
 3. The multiplayer is dropped due to it being too hard to implement. instead we will add simple enemy waves and bot algorithm.
 
-4. Lobby UI: Accept name, country, age, and other unnecessary information. Then display some information on currently existing UI.
+4. A function for displaying an enemy or enemies if it takes a list.
 
-5. A function for displaying an enemy or enemies if it takes a list.
-
-6. reorganizing code: no one likes it but there is no hope of adding new feature without cleaning current mess. make seperate class of everything.
+5. reorganizing code: no one likes it but there is no hope of adding new feature without cleaning current mess. make seperate class of everything.
 
 Completely Optional:
-7. Other small mechanics: Like jump, gun types, adding sounds, etc.
+1. Other small mechanics: Like jump, gun types, adding sounds, etc.
 
-8. HUD: The health and boost bar is already there. You can add more details like player name, kills, deaths, etc.
+2. HUD: The health and boost bar is already there. You can add more details like player name, kills, deaths, etc.
 
-9. threaded Weather animation and background.
+3. threaded Weather animation and background.
